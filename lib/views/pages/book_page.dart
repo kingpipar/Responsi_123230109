@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/book_controllers.dart';
-import '../../controllers/profile_controllers.dart';
 import '../../controllers/login_controllers.dart';
 import '../widget/book_card.dart';
 
@@ -15,9 +14,7 @@ class BookPage extends GetView<BookController> {
           IconButton(
             icon: const Icon(Icons.person),
             onPressed: () {
-              // Retrieve ProfileController and call logout
-              final profileController = Get.put(ProfileController());
-              // profileController.profil(required this.username);
+              Get.toNamed('/profile');
             },
           ),
           IconButton(

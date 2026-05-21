@@ -8,6 +8,7 @@ import '../views/pages/book_page.dart';
 import '../views/pages/book_detail.dart';
 import '../views/pages/spell_page.dart';
 import '../views/pages/fav_page.dart';
+import '../views/pages/profile_page.dart';
 
 class AppPages {
   static const INITIAL = '/login';
@@ -36,6 +37,11 @@ class AppPages {
       name: '/favorites',
       page: () => FavPage(),
       binding: FavBinding(),
+    ),
+    GetPage(
+      name: '/profile',
+      page: () => const ProfilePage(),
+      binding: LoginBinding(),
     ),
   ];
 }
