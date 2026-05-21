@@ -58,11 +58,6 @@ class BookDetail extends StatelessWidget {
                   'Pages: ${book.pages ?? '-'}',
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 12),
-                ElevatedButton(
-                    onPressed: () => Get.back(),
-                    child: const Text('Back'),
-                  ),
               ],
             ),
           ),
