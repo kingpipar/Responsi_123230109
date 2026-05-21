@@ -70,9 +70,9 @@ class SpellPage extends GetView<SpellController> {
               elevation: 20,
             ),
             onPressed: () {
-              Get.offNamed('/characters');
+              Get.offNamed('/books');
             },
-            child: const Text('Characters', style: TextStyle(color: Colors.deepPurple, fontWeight: FontWeight.bold)),
+            child: const Text('Books', style: TextStyle(color: Colors.deepPurple, fontWeight: FontWeight.bold)),
           ),
         ),
       ),

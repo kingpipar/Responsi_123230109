@@ -16,7 +16,7 @@ class LoginController extends GetxController {
       await prefs.setBool('isLogged', true);
       
       Get.snackbar('Success', 'Login Berhasil', backgroundColor: Colors.green, colorText: Colors.white);
-      Get.offAllNamed('/characters');
+      Get.offAllNamed('/books');
     } else {
       Get.snackbar('Error', 'Username atau Password salah', backgroundColor: Colors.red, colorText: Colors.white);
     }

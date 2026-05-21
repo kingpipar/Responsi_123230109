@@ -31,9 +31,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Harry Potter App',
+      title: 'Harry Potter Books App',
       theme: ThemeData(primarySwatch: Colors.deepPurple),
-      initialRoute: isLogged ? '/characters' : AppPages.INITIAL,
+      initialRoute: isLogged ? '/books' : AppPages.INITIAL,
       getPages: AppPages.routes,
     );
   }

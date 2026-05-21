@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../models/char.dart';
+import '../../models/book.dart';
 
-class CharDetail extends StatelessWidget {
+class BookDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final Character char = Get.arguments;
+    final Book book = Get.arguments;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(char.fullName ?? 'Details'),
+        title: Text(book.title ?? 'Details'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
@@ -19,11 +19,11 @@ class CharDetail extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                if (char.image != null && char.image!.isNotEmpty)
+                if (book.cover != null && book.cover!.isNotEmpty)
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
                     child: Image.network(
-                      char.image!,
+                      book.cover!,
                       height: 500,
                       width: 500,
                       fit:BoxFit.contain,
@@ -34,39 +34,35 @@ class CharDetail extends StatelessWidget {
                   const Icon(Icons.person, size: 100),
                 const SizedBox(height: 4),
                 Text(
-                  char.fullName ?? 'Unknown',
+                  book.title ?? 'Unknown',
                   style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  char.nickname != null && char.nickname!.isNotEmpty ? 'Nickname: ${char.nickname}' : 'Nickname: -',
+                  book.originalTitle != null && book.originalTitle!.isNotEmpty ? 'Original Title: ${book.originalTitle}' : 'Original Title: -',
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Hogwarts House: ${char.hogwartsHouse ?? '-'}',
+                  'Release Date: ${book.releaseDate ?? '-'}',
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Interpreted By: ${char.interpretedBy ?? '-'}',
+                  'Description : ${book.description ?? '-'}',
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Birthdate: ${char.birthdate ?? '-'}',
+                  'Pages: ${book.pages ?? '-'}',
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 12),
-                const Text('Children:', style: TextStyle(fontWeight: FontWeight.w600)),
-                const SizedBox(height: 8),
-                if (char.children != null && char.children!.isNotEmpty)
-                  Column(
-                    children: char.children!.map((child) => Text('- $child', textAlign: TextAlign.center)).toList(),
-                  )
-                else
-                  const Text('-', textAlign: TextAlign.center),
+                ElevatedButton(
+                    onPressed: () => Get.back(),
+                    child: const Text('Back'),
+                  ),
               ],
             ),
           ),

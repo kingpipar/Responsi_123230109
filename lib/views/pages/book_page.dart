@@ -1,16 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../controllers/char_controllers.dart';
+import '../../controllers/book_controllers.dart';
+import '../../controllers/profile_controllers.dart';
 import '../../controllers/login_controllers.dart';
-import '../widget/char_card.dart';
+import '../widget/book_card.dart';
 
-class CharPage extends GetView<CharController> {
+class BookPage extends GetView<BookController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Characters'),
+        title: const Text('Books'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.person),
+            onPressed: () {
+              // Retrieve ProfileController and call logout
+              final profileController = Get.put(ProfileController());
+              // profileController.profil(required this.username);
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () {
@@ -25,14 +34,14 @@ class CharPage extends GetView<CharController> {
         if (controller.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
         }
-        if (controller.characters.isEmpty) {
-          return const Center(child: Text('No characters found'));
+        if (controller.books.isEmpty) {
+          return const Center(child: Text('No books found'));
         }
         return ListView.builder(
-          itemCount: controller.characters.length,
+          itemCount: controller.books.length,
           itemBuilder: (context, index) {
-            final char = controller.characters[index];
-            return CharCard(character: char);
+            final buku = controller.books[index];
+            return BookCard(book: buku);
           },
         );
       }),

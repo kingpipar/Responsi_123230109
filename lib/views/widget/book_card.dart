@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../models/char.dart';
+import '../../models/book.dart';
 
-class CharCard extends StatelessWidget {
-  final Character character;
+class BookCard extends StatelessWidget {
+  final Book book;
 
-  const CharCard({Key? key, required this.character}) : super(key: key);
+  const BookCard({Key? key, required this.book}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class CharCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: () {
-          Get.toNamed('/char_detail', arguments: character);
+          Get.toNamed('/book_detail', arguments: book);
         },
         child: Row(
           children: [
@@ -25,9 +25,9 @@ class CharCard extends StatelessWidget {
                 topLeft: Radius.circular(12),
                 bottomLeft: Radius.circular(12),
               ),
-              child: character.image != null && character.image!.isNotEmpty
+              child: book.cover != null && book.cover!.isNotEmpty
                   ? Image.network(
-                      character.image!,
+                      book.cover!,
                       width: 100,
                       height: 100,
                       fit: BoxFit.cover,
@@ -42,7 +42,7 @@ class CharCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      character.fullName ?? 'Unknown',
+                      book.title ?? 'Unknown',
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -52,15 +52,15 @@ class CharCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      character.hogwartsHouse ?? 'No House',
+                      book.releaseDate ?? 'No Release Date',
                       style: TextStyle(fontSize: 14, color: Colors.grey[700]),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    if (character.interpretedBy != null && character.interpretedBy!.isNotEmpty) ...[
+                    if (book.description != null && book.description!.isNotEmpty) ...[
                       const SizedBox(height: 8),
                       Text(
-                        'Actor: ${character.interpretedBy}',
+                        'Description: ${book.description}',
                         style: TextStyle(fontSize: 12, color: Colors.grey[500]),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
